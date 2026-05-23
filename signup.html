@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up - FitLife</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="index.html" class="logo">Fit<span>Life</span></a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="bmi.html">BMI</a></li>
+      <li><a href="diet.html">Diet Plans</a></li>
+      <li><a href="exercises.html">Exercises</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+    </ul>
+    <div class="nav-right">
+      <button id="dark-btn">🌙</button>
+      <a href="login.html" class="btn-outline">Login</a>
+    </div>
+    <button class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+
+  <!-- =====================================================
+       SIGNUP PAGE
+       After all fields pass validation, a new user object
+       is saved to localStorage and a success popup appears.
+  ====================================================== -->
+  <section class="auth-page">
+    <div class="auth-card" style="max-width:480px;">
+
+      <div class="auth-logo">Fit<span>Life</span></div>
+
+      <div class="auth-title">
+        <h2>Create Account 🏋️</h2>
+        <p>Start your fitness journey today — it's free!</p>
+      </div>
+
+      <form id="signup-form" novalidate>
+
+        <!-- Full Name -->
+        <div class="form-group">
+          <label for="signup-name">👤 Full Name</label>
+          <input type="text" id="signup-name" placeholder="John Doe" autocomplete="name" />
+          <span class="error-msg" id="name-error"></span>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label for="signup-email">📧 Email Address</label>
+          <input type="email" id="signup-email" placeholder="john@example.com" autocomplete="email" />
+          <span class="error-msg" id="email-error"></span>
+        </div>
+
+        <!-- Password with show/hide -->
+        <div class="form-group">
+          <label for="signup-password">🔒 Password</label>
+          <div class="pwd-wrapper">
+            <input type="password" id="signup-password" placeholder="Minimum 6 characters" autocomplete="new-password" />
+            <button type="button" id="signup-pwd-toggle">👁️</button>
+          </div>
+          <span class="error-msg" id="password-error"></span>
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="form-group">
+          <label for="signup-confirm">🔒 Confirm Password</label>
+          <div class="pwd-wrapper">
+            <input type="password" id="signup-confirm" placeholder="Re-enter password" autocomplete="new-password" />
+            <button type="button" id="confirm-pwd-toggle">👁️</button>
+          </div>
+          <span class="error-msg" id="confirm-error"></span>
+        </div>
+
+        <!-- Gender + Age in a 2-column row -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+
+          <!-- Gender: Radio buttons styled as clickable card labels -->
+          <div class="form-group">
+            <label>⚧ Gender</label>
+            <div class="gender-group">
+              <div class="gender-option">
+                <!--
+                  The actual radio input is hidden.
+                  Clicking the label below acts as clicking the radio.
+                  When checked, CSS highlights the label green.
+                -->
+                <input type="radio" name="gender" id="gender-male" value="male" />
+                <label class="gender-label" for="gender-male">♂ Male</label>
+              </div>
+              <div class="gender-option">
+                <input type="radio" name="gender" id="gender-female" value="female" />
+                <label class="gender-label" for="gender-female">♀ Female</label>
+              </div>
+            </div>
+            <span class="error-msg" id="gender-error"></span>
+          </div>
+
+          <!-- Age -->
+          <div class="form-group">
+            <label for="signup-age">🎂 Age</label>
+            <input type="number" id="signup-age" placeholder="22" min="10" max="100" />
+            <span class="error-msg" id="age-error"></span>
+          </div>
+
+        </div>
+
+        <button type="submit" class="btn-submit" style="margin-top:0.5rem;">
+          Create My Account 🚀
+        </button>
+
+      </form>
+
+      <p class="auth-switch">
+        Already have an account? <a href="login.html">Login here</a>
+      </p>
+
+    </div>
+  </section>
+
+
+  <!-- =====================================================
+       SUCCESS POPUP
+       JavaScript shows this overlay after signup.
+       It auto-redirects to login.html after 2.5 seconds.
+  ====================================================== -->
+  <div class="popup-overlay" id="success-popup">
+    <div class="popup-box">
+      <div class="pop-icon">🎉</div>
+      <h3>Account Created!</h3>
+      <p>
+        Welcome to FitLife, <strong id="success-name"></strong>!<br />
+        Redirecting you to login...
+      </p>
+    </div>
+  </div>
+
+
+  <button id="back-top">↑</button>
+  <script src="js/script.js"></script>
+</body>
+</html>

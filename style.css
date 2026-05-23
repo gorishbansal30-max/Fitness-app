@@ -1,0 +1,1660 @@
+/* ======================================================
+   FitLife - Main Stylesheet
+   Theme: Green + Black + White (Fitness)
+   Topics covered: Variables, Flexbox, Grid, Responsive,
+                   Dark Mode, Animations, Transitions
+====================================================== */
+
+
+/* ======================================================
+   1. GOOGLE FONTS
+   We import 'Poppins' font from Google Fonts.
+   It gives the app a clean, modern look.
+====================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+
+/* ======================================================
+   2. CSS VARIABLES (Custom Properties)
+   We define our theme colors here once.
+   Then use them everywhere with var(--name).
+   This makes changing the theme very easy!
+====================================================== */
+:root {
+  --green:       #00c853;   /* Main brand color */
+  --green-dark:  #009624;   /* Darker shade for hover */
+  --bg:          #ffffff;   /* Page background */
+  --bg-alt:      #f4f6f8;   /* Slightly grey background (used in sections) */
+  --card:        #ffffff;   /* Card background */
+  --text:        #1a1a2e;   /* Main text color */
+  --text-muted:  #6b7280;   /* Grey/faded text */
+  --border:      #e5e7eb;   /* Border color */
+  --nav-bg:      rgba(255, 255, 255, 0.95); /* Navbar background */
+  --radius:      12px;      /* How round corners are */
+  --shadow:      0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* When body has class "dark", these values OVERRIDE the ones above */
+body.dark {
+  --bg:         #0f0f1a;
+  --bg-alt:     #1a1a2e;
+  --card:       #1e1e30;
+  --text:       #f0f0f0;
+  --text-muted: #9ca3af;
+  --border:     #2d2d45;
+  --nav-bg:     rgba(15, 15, 26, 0.97);
+  --shadow:     0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+
+/* ======================================================
+   3. RESET / BASE STYLES
+   Remove default browser margin/padding.
+   Set default font and smooth scrolling.
+====================================================== */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* padding does NOT add to width */
+}
+
+html {
+  scroll-behavior: smooth; /* Smooth scroll when clicking anchor links */
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  transition: background-color 0.3s, color 0.3s; /* Smooth dark mode switch */
+}
+
+a {
+  text-decoration: none; /* Remove underline from links by default */
+  color: inherit;
+}
+
+ul {
+  list-style: none; /* Remove bullet points from lists */
+}
+
+
+/* ======================================================
+   4. REUSABLE BUTTON STYLES
+   .btn-green   → Solid green button
+   .btn-outline → Transparent with green border
+====================================================== */
+.btn-green {
+  display: inline-block;
+  padding: 0.75rem 1.75rem;
+  background: var(--green);
+  color: #fff;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.btn-green:hover {
+  background: var(--green-dark);
+  transform: translateY(-2px); /* Tiny lift on hover */
+}
+
+.btn-outline {
+  display: inline-block;
+  padding: 0.7rem 1.6rem;
+  color: var(--green);
+  border: 2px solid var(--green);
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background 0.3s, color 0.3s;
+}
+
+.btn-outline:hover {
+  background: var(--green);
+  color: #fff;
+}
+
+/* White outline version (used on the dark hero background) */
+.btn-outline-white {
+  display: inline-block;
+  padding: 0.7rem 1.6rem;
+  color: #fff;
+  border: 2px solid rgba(255,255,255,0.6);
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background 0.3s, color 0.3s;
+}
+
+.btn-outline-white:hover {
+  background: rgba(255,255,255,0.15);
+}
+
+
+/* ======================================================
+   5. NAVBAR
+   - Fixed at the top (stays visible while scrolling)
+   - Uses Flexbox to place logo, links, and buttons in a row
+====================================================== */
+.navbar {
+  position: fixed;         /* Always stays at the top of the screen */
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;           /* Always on top of other elements */
+  height: 68px;
+  background: var(--nav-bg);
+  backdrop-filter: blur(10px); /* Blurs the content behind the navbar */
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+}
+
+/* Logo: "Fit" is green, "Life" is default text color */
+.logo {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--green);
+}
+.logo span {
+  color: var(--text);
+}
+
+/* Nav links: a horizontal list of links */
+.nav-links {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.nav-links a {
+  padding: 0.45rem 0.9rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text);
+  transition: color 0.3s, background 0.3s;
+}
+
+/* Active and hover styles for nav links */
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--green);
+  background: rgba(0, 200, 83, 0.08);
+}
+
+/* Right side of navbar: dark mode toggle + auth buttons */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Dark mode toggle button */
+#dark-btn {
+  background: none;
+  border: 2px solid var(--border);
+  border-radius: 50px;
+  padding: 0.35rem 0.75rem;
+  cursor: pointer;
+  font-size: 1.1rem;
+  color: var(--text);
+  transition: border-color 0.3s;
+}
+
+#dark-btn:hover {
+  border-color: var(--green);
+}
+
+/* Hamburger button: 3 bars (visible only on mobile) */
+.hamburger {
+  display: none;           /* Hidden on desktop */
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+
+/* Each bar of the hamburger */
+.hamburger span {
+  display: block;
+  width: 25px;
+  height: 3px;
+  background: var(--text);
+  border-radius: 3px;
+  transition: all 0.3s;
+}
+
+/* When hamburger is "open" — bars animate into an X */
+.hamburger.open span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 8px);
+}
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.open span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -8px);
+}
+
+
+/* ======================================================
+   6. HERO SECTION
+   - Full-screen background image with a dark overlay
+   - Text on top of the image
+====================================================== */
+.hero {
+  min-height: 100vh;
+  /* Two layers: dark color overlay + background image */
+  background:
+    linear-gradient(rgba(0,0,0,0.7), rgba(0,80,20,0.6)),
+    url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1400&q=80')
+    center / cover no-repeat;
+  display: flex;
+  align-items: center;
+  padding: 100px 2rem 4rem;
+}
+
+.hero-content {
+  max-width: 680px;
+  color: #fff;
+}
+
+/* Large hero heading */
+.hero-content h1 {
+  font-size: clamp(2rem, 5vw, 4rem); /* Responsive font size */
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 1.25rem;
+}
+
+/* Green highlight in the heading */
+.hero-content h1 span {
+  color: var(--green);
+}
+
+.hero-content p {
+  font-size: 1.1rem;
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 2rem;
+  line-height: 1.7;
+}
+
+/* Buttons side by side using Flexbox */
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+
+/* ======================================================
+   7. SECTION LAYOUT (reused across all pages)
+   - Each section has padding and a centered title
+====================================================== */
+section {
+  padding: 5rem 2rem;
+}
+
+/* Centered section title with a green accent on keywords */
+.section-title {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.section-title h2 {
+  font-size: clamp(1.6rem, 3.5vw, 2.5rem);
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.75rem;
+}
+
+.section-title h2 span {
+  color: var(--green);
+}
+
+.section-title p {
+  color: var(--text-muted);
+  font-size: 1rem;
+  max-width: 550px;
+  margin: 0 auto;
+}
+
+
+/* ======================================================
+   8. FEATURES SECTION
+   - Alternating background to separate sections visually
+   - CSS Grid: auto-fill columns (min 240px, max 1fr)
+====================================================== */
+.features {
+  background: var(--bg-alt);
+}
+
+/* CSS Grid layout — auto creates columns based on screen size */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Individual feature card */
+.feature-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow);
+}
+
+/* Big emoji icon at the top of the card */
+.feature-card .icon {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.feature-card h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+}
+
+.feature-card p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.65;
+  margin-bottom: 1rem;
+}
+
+/* "Try Now →" link at the bottom of the card */
+.feature-card a {
+  color: var(--green);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+
+/* ======================================================
+   9. HOW IT WORKS (STEPS)
+====================================================== */
+.steps {
+  background: var(--bg);
+}
+
+/* 3 columns using CSS Grid */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* The circle with a number inside */
+.step-number {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1rem;
+}
+
+.step h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+}
+
+.step p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+
+/* ======================================================
+   10. TESTIMONIALS
+====================================================== */
+.testimonials {
+  background: var(--bg-alt);
+}
+
+/* 3 cards in a row (or stacked on mobile) */
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.testimonial-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  transition: transform 0.3s;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Gold star rating */
+.stars {
+  color: #fbbf24;
+  font-size: 1.05rem;
+  margin-bottom: 0.75rem;
+}
+
+.testimonial-card p {
+  color: var(--text-muted);
+  font-style: italic;
+  line-height: 1.7;
+  margin-bottom: 1.25rem;
+  font-size: 0.93rem;
+}
+
+/* Author row: avatar + name + subtitle */
+.author {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Green circle with the user's initial letter */
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.author strong {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--text);
+}
+
+.author span {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+
+/* ======================================================
+   11. CALL TO ACTION (CTA BANNER)
+====================================================== */
+.cta {
+  background: linear-gradient(135deg, #0a1628, #0d2a10);
+  text-align: center;
+  color: #fff;
+}
+
+.cta h2 {
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 800;
+  margin-bottom: 0.75rem;
+}
+
+.cta p {
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 1.75rem;
+  font-size: 1rem;
+}
+
+
+/* ======================================================
+   12. FOOTER
+====================================================== */
+footer {
+  background: #0a0a14;
+  color: rgba(255,255,255,0.6);
+  padding: 2.5rem 2rem;
+  text-align: center;
+}
+
+.footer-logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--green);
+  margin-bottom: 1rem;
+}
+
+.footer-logo span {
+  color: #fff;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.footer-links a {
+  color: rgba(255,255,255,0.5);
+  font-size: 0.88rem;
+  transition: color 0.3s;
+}
+
+.footer-links a:hover {
+  color: var(--green);
+}
+
+footer p {
+  font-size: 0.82rem;
+}
+
+
+/* ======================================================
+   13. BACK TO TOP BUTTON
+   Appears in the bottom-right corner after scrolling.
+   JavaScript adds/removes the 'visible' class.
+====================================================== */
+#back-top {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 44px;
+  height: 44px;
+  background: var(--green);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  cursor: pointer;
+  opacity: 0;                /* Hidden by default */
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s, transform 0.3s;
+  z-index: 999;
+}
+
+#back-top.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+#back-top:hover {
+  transform: translateY(-3px);
+}
+
+
+/* ======================================================
+   14. PAGE HEADER (used on inner pages: BMI, Diet, etc.)
+   Shows a background image with page title text on top.
+====================================================== */
+.page-header {
+  background:
+    linear-gradient(rgba(0,0,0,0.75), rgba(0,80,20,0.6)),
+    url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1400&q=80')
+    center / cover no-repeat;
+  min-height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 100px 2rem 3rem;
+  color: #fff;
+}
+
+.page-header h1 {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+}
+
+.page-header h1 span {
+  color: var(--green);
+}
+
+.page-header p {
+  color: rgba(255,255,255,0.75);
+  font-size: 1rem;
+}
+
+
+/* ======================================================
+   15. AUTH PAGES (Login & Signup)
+   Uses glassmorphism: semi-transparent frosted glass card
+====================================================== */
+
+/* Full page background with a fitness image */
+.auth-page {
+  min-height: 100vh;
+  background:
+    linear-gradient(rgba(0,0,0,0.8), rgba(0,100,40,0.6)),
+    url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=1400&q=80')
+    center / cover fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5rem 1rem 2rem;
+}
+
+/* The glassmorphism card */
+.auth-card {
+  background: rgba(255, 255, 255, 0.06); /* Semi-transparent white */
+  backdrop-filter: blur(20px);           /* Blur what's behind the card */
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 20px;
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 430px;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+  color: #fff;
+}
+
+/* Logo at the top of the card */
+.auth-logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--green);
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.auth-logo span {
+  color: #fff;
+}
+
+/* Title and subtitle inside the card */
+.auth-title {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.auth-title h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.auth-title p {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.6);
+}
+
+/* Each form field: label + input + error message */
+.form-group {
+  margin-bottom: 1.25rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: rgba(255,255,255,0.8);
+  margin-bottom: 0.4rem;
+}
+
+/* Text inputs inside auth forms */
+.form-group input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 10px;
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.93rem;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.form-group input::placeholder {
+  color: rgba(255,255,255,0.3);
+}
+
+/* Green glow when input is focused */
+.form-group input:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(0,200,83,0.15);
+}
+
+/* Red border when input has error class (set by JS) */
+.form-group input.error {
+  border-color: #ef4444;
+}
+
+/* Wrapper for password field + show/hide button */
+.pwd-wrapper {
+  position: relative;
+}
+
+.pwd-wrapper input {
+  padding-right: 3rem;
+}
+
+/* Eye icon button to toggle password visibility */
+.pwd-wrapper button {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.4);
+  cursor: pointer;
+  font-size: 1.1rem;
+}
+
+/* Red error text below the input */
+.error-msg {
+  display: block;
+  color: #f87171;
+  font-size: 0.8rem;
+  margin-top: 0.3rem;
+  min-height: 1rem;
+}
+
+/* Row with "Remember me" checkbox + "Forgot password?" link */
+.form-extras {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+  font-size: 0.85rem;
+}
+
+.form-extras label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: rgba(255,255,255,0.7);
+  cursor: pointer;
+}
+
+.form-extras a {
+  color: var(--green);
+}
+
+/* The main submit button inside auth forms */
+.btn-submit {
+  width: 100%;
+  padding: 0.9rem;
+  background: var(--green);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.btn-submit:hover {
+  background: var(--green-dark);
+  transform: translateY(-2px);
+}
+
+/* "Already have an account?" text at the bottom */
+.auth-switch {
+  text-align: center;
+  margin-top: 1.25rem;
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.6);
+}
+
+.auth-switch a {
+  color: var(--green);
+  font-weight: 600;
+}
+
+/* Gender radio button cards (Signup page) */
+.gender-group {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.gender-option {
+  flex: 1;
+}
+
+.gender-option input {
+  display: none; /* Hide the actual radio button */
+}
+
+/* The visible label acts as the radio button */
+.gender-label {
+  display: block;
+  padding: 0.6rem;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 8px;
+  text-align: center;
+  cursor: pointer;
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.7);
+  transition: all 0.3s;
+}
+
+/* When the radio is checked, highlight the label */
+.gender-option input:checked + .gender-label {
+  border-color: var(--green);
+  background: rgba(0,200,83,0.12);
+  color: var(--green);
+  font-weight: 600;
+}
+
+/* Success popup overlay (shown after signup) */
+.popup-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+}
+
+.popup-overlay.show {
+  display: flex;
+}
+
+.popup-box {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 2.5rem;
+  text-align: center;
+  max-width: 360px;
+  width: 90%;
+}
+
+.popup-box .pop-icon {
+  font-size: 3.5rem;
+  margin-bottom: 1rem;
+}
+
+.popup-box h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.75rem;
+}
+
+.popup-box p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+
+/* ======================================================
+   16. BMI CALCULATOR PAGE
+====================================================== */
+.bmi-section {
+  background: var(--bg);
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* Two columns: form on left, result on right */
+.bmi-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+}
+
+/* Each white/dark card */
+.bmi-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+}
+
+.bmi-card h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 1.5rem;
+}
+
+/* Input field label + input stack */
+.bmi-field {
+  margin-bottom: 1.25rem;
+}
+
+.bmi-field label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 0.4rem;
+}
+
+.bmi-field input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.bmi-field input:focus {
+  border-color: var(--green);
+}
+
+/* Calculate button — full width */
+.btn-calculate {
+  width: 100%;
+  padding: 0.85rem;
+  background: var(--green);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+  margin-top: 0.5rem;
+}
+
+.btn-calculate:hover {
+  background: var(--green-dark);
+}
+
+/* Placeholder shown before calculation */
+.bmi-placeholder {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--text-muted);
+}
+
+.bmi-placeholder .ph-icon {
+  font-size: 3rem;
+  margin-bottom: 0.75rem;
+}
+
+/* Result display — large number + badge */
+.bmi-number-display {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+/* The big BMI number */
+.bmi-big-num {
+  font-size: 4rem;
+  font-weight: 800;
+  color: var(--green);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+/* Category badge — color changes based on BMI */
+.bmi-badge {
+  display: inline-block;
+  padding: 0.35rem 1rem;
+  border-radius: 50px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.badge-under    { background: #dbeafe; color: #1d4ed8; }
+.badge-normal   { background: #d1fae5; color: #065f46; }
+.badge-over     { background: #fef3c7; color: #92400e; }
+.badge-obese    { background: #fee2e2; color: #991b1b; }
+
+/* The coloured scale bar */
+.bmi-scale {
+  margin: 1rem 0;
+}
+
+.scale-bar {
+  position: relative;
+  height: 10px;
+  border-radius: 5px;
+  /* 4 colored zones: blue → green → yellow → red */
+  background: linear-gradient(to right, #60a5fa 0%, #60a5fa 25%, #4ade80 25%, #4ade80 50%, #fbbf24 50%, #fbbf24 75%, #f87171 75%);
+  margin-bottom: 0.4rem;
+}
+
+/* The dot indicator that moves along the scale */
+.scale-dot {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 16px;
+  height: 16px;
+  background: #fff;
+  border: 3px solid var(--text);
+  border-radius: 50%;
+  transition: left 0.5s ease;
+}
+
+.scale-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* Health tips list */
+.health-tips {
+  background: var(--bg-alt);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+}
+
+.health-tips h4 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.75rem;
+}
+
+.health-tips ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+
+.health-tips li {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 0.4rem;
+  line-height: 1.5;
+}
+
+/* History section below the calculator */
+.bmi-history {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+}
+
+.bmi-history h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 1rem;
+}
+
+/* Each row in the history list */
+.history-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.history-row:last-child {
+  border-bottom: none;
+}
+
+.history-bmi {
+  font-weight: 700;
+  color: var(--green);
+}
+
+.history-empty {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 1.5rem 0;
+}
+
+
+/* ======================================================
+   17. DIET PLANS PAGE
+====================================================== */
+.diet-section {
+  background: var(--bg-alt);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Filter buttons row */
+.filter-bar {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+}
+
+.filter-btn {
+  padding: 0.55rem 1.25rem;
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 50px;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text);
+  transition: all 0.3s;
+}
+
+/* Highlighted active filter */
+.filter-btn.active,
+.filter-btn:hover {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+
+/* CSS Grid for diet cards */
+.diet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.75rem;
+}
+
+.diet-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.diet-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow);
+}
+
+/* Coloured emoji banner at the top of each diet card */
+.diet-img {
+  height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  position: relative;
+}
+
+/* Small badge in the corner of the card image */
+.diet-tag {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 50px;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.tag-veg     { background: #d1fae5; color: #065f46; }
+.tag-nonveg  { background: #fee2e2; color: #991b1b; }
+.tag-protein { background: #ede9fe; color: #5b21b6; }
+
+.diet-body {
+  padding: 1.25rem;
+}
+
+.diet-body h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.35rem;
+}
+
+.diet-kcal {
+  font-size: 0.82rem;
+  color: var(--green);
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+}
+
+.diet-body p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 0.75rem;
+}
+
+.diet-body h4 {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.4rem;
+}
+
+/* Each meal item in the diet card */
+.meal {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  padding: 0.3rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.meal:last-child {
+  border-bottom: none;
+}
+
+/* Small tag pills at the bottom of diet cards */
+.diet-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+
+.tag-pill {
+  padding: 0.2rem 0.65rem;
+  background: rgba(0,200,83,0.1);
+  color: var(--green);
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* Hidden cards (when filtered out) */
+.diet-card.hidden {
+  display: none;
+}
+
+
+/* ======================================================
+   18. EXERCISES PAGE
+====================================================== */
+.exercises-section {
+  background: var(--bg);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Search bar */
+.search-bar {
+  display: flex;
+  max-width: 500px;
+  margin: 0 auto 1.5rem;
+}
+
+.search-bar input {
+  flex: 1;
+  padding: 0.75rem 1.1rem;
+  border: 2px solid var(--border);
+  border-right: none;
+  border-radius: 10px 0 0 10px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.93rem;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.search-bar input:focus {
+  border-color: var(--green);
+}
+
+.search-bar button {
+  padding: 0 1.1rem;
+  background: var(--green);
+  border: none;
+  border-radius: 0 10px 10px 0;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+/* Category filter row */
+.cat-filters {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+/* Reuse .filter-btn style from diet section */
+
+/* CSS Grid for exercise cards */
+.exercise-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.exercise-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.exercise-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+/* Coloured emoji banner at top */
+.ex-img {
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  position: relative;
+}
+
+/* Small category badge */
+.ex-badge {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  padding: 0.2rem 0.6rem;
+  background: rgba(0,0,0,0.35);
+  color: #fff;
+  border-radius: 50px;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.ex-body {
+  padding: 1.1rem;
+}
+
+.ex-body h3 {
+  font-size: 0.97rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.4rem;
+}
+
+.ex-body p {
+  font-size: 0.83rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+  margin-bottom: 0.75rem;
+}
+
+/* Reps/sets/equipment tags */
+.ex-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.ex-tag {
+  padding: 0.2rem 0.6rem;
+  background: var(--bg-alt);
+  border-radius: 50px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.exercise-card.hidden {
+  display: none;
+}
+
+/* Message shown when no exercises match the search */
+.no-results {
+  display: none;
+  text-align: center;
+  padding: 3rem;
+  color: var(--text-muted);
+}
+
+.no-results.show {
+  display: block;
+}
+
+
+/* ======================================================
+   19. DASHBOARD PAGE
+====================================================== */
+.dashboard {
+  background: var(--bg);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* CSS Grid: dashboard widgets in a 2/3 column layout */
+.dash-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Each dashboard widget card */
+.dash-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+
+.dash-card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 1.25rem;
+}
+
+/* Widget: Water Tracker — 8 clickable glasses */
+.glasses {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+
+/* Each glass icon */
+.glass {
+  font-size: 1.8rem;
+  cursor: pointer;
+  transition: transform 0.2s, filter 0.2s;
+  filter: grayscale(1);  /* Grey when not filled */
+}
+
+.glass.filled {
+  filter: grayscale(0);   /* Full color when filled */
+  transform: scale(1.1);
+}
+
+.water-info {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Widget: Step counter */
+.step-number {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--green);
+  margin-bottom: 0.25rem;
+}
+
+.step-goal {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+/* Progress bar (used in Steps and Workout) */
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background: var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--green);
+  border-radius: 4px;
+  transition: width 0.6s ease; /* Smooth animation when JS sets the width */
+}
+
+.step-btns {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Small button used inside dashboard widgets */
+.btn-sm {
+  padding: 0.45rem 1rem;
+  border-radius: 50px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  border: none;
+}
+
+.btn-sm-green {
+  background: var(--green);
+  color: #fff;
+}
+
+.btn-sm-green:hover {
+  background: var(--green-dark);
+}
+
+.btn-sm-ghost {
+  background: var(--bg-alt);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+/* Each workout progress bar row */
+.progress-row {
+  margin-bottom: 1rem;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 0.3rem;
+}
+
+/* Calories widget */
+.calories-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+
+.cal-num {
+  font-size: 1.8rem;
+  font-weight: 800;
+}
+
+.cal-burned   { color: var(--green); }
+.cal-consumed { color: #3b82f6; }
+
+.cal-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 0.2rem;
+}
+
+/* Quote card — spans full width in the grid */
+.quote-card {
+  grid-column: 1 / -1;
+}
+
+.quote-text {
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--text);
+  line-height: 1.7;
+  text-align: center;
+  margin-bottom: 0.75rem;
+}
+
+.quote-author {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 1.25rem;
+}
+
+
+/* ======================================================
+   20. RESPONSIVE DESIGN (Mobile)
+   When screen is <= 768px, we adapt the layout:
+   - Navbar links become a drop-down (hamburger)
+   - Grids become single columns
+====================================================== */
+@media (max-width: 768px) {
+
+  /* Hide nav links and auth buttons on mobile */
+  .nav-links,
+  .nav-right .btn-outline,
+  .nav-right .btn-green {
+    display: none;
+  }
+
+  /* Show hamburger button on mobile */
+  .hamburger {
+    display: flex;
+  }
+
+  /* When hamburger is clicked (.open), show the nav links */
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    right: 0;
+    background: var(--nav-bg);
+    padding: 1rem 2rem;
+    border-bottom: 1px solid var(--border);
+    gap: 0.25rem;
+  }
+
+  /* BMI grid: becomes single column on mobile */
+  .bmi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Footer links wrap naturally */
+  .footer-links {
+    gap: 0.4rem 1rem;
+  }
+}

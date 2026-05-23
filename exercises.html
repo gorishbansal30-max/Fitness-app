@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exercises - FitLife</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="index.html" class="logo">Fit<span>Life</span></a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="bmi.html">BMI</a></li>
+      <li><a href="diet.html">Diet Plans</a></li>
+      <li><a href="exercises.html" class="active">Exercises</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+    </ul>
+    <div class="nav-right">
+      <button id="dark-btn">🌙</button>
+      <a href="login.html" class="btn-outline">Login</a>
+      <a href="signup.html" class="btn-green">Sign Up</a>
+    </div>
+    <button class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Page heading -->
+  <div class="page-header">
+    <div>
+      <h1>Exercise <span>Library</span></h1>
+      <p>Search by name or filter by muscle group</p>
+    </div>
+  </div>
+
+
+  <!-- =====================================================
+       EXERCISES PAGE
+       Search bar + category filters work together.
+       Both use JavaScript's filterExercises() function.
+       Cards have data-name (for search) and data-category (for filter).
+  ====================================================== -->
+  <section style="padding:3rem 2rem;background:var(--bg);">
+    <div class="exercises-section">
+
+      <div class="section-title">
+        <h2>Find Your <span>Workout</span></h2>
+        <p>Search by name or tap a category below.</p>
+      </div>
+
+      <!--
+        SEARCH BAR
+        JavaScript listens to 'input' event — filters in real-time as user types.
+        It checks each card's data-name attribute for a match.
+      -->
+      <div class="search-bar">
+        <input type="search" id="exercise-search" placeholder="🔍 Search... (e.g. Push Up, Squat)" />
+        <button type="button">🔍</button>
+      </div>
+
+      <!--
+        CATEGORY FILTER BUTTONS
+        class="cat-btn" + data-category = what JavaScript reads.
+        'all' shows everything.
+      -->
+      <div class="cat-filters">
+        <button class="filter-btn cat-btn active" data-category="all">💪 All</button>
+        <button class="filter-btn cat-btn" data-category="chest">🫁 Chest</button>
+        <button class="filter-btn cat-btn" data-category="legs">🦵 Legs</button>
+        <button class="filter-btn cat-btn" data-category="arms">💪 Arms</button>
+        <button class="filter-btn cat-btn" data-category="cardio">❤️ Cardio</button>
+        <button class="filter-btn cat-btn" data-category="yoga">🧘 Yoga</button>
+        <button class="filter-btn cat-btn" data-category="back">🦴 Back</button>
+        <button class="filter-btn cat-btn" data-category="abs">🎯 Abs</button>
+      </div>
+
+      <!--
+        EXERCISE CARDS
+        data-name  → searched by the search bar
+        data-category → filtered by category buttons
+      -->
+      <div class="exercise-grid" id="exercise-grid">
+
+        <!-- CHEST -->
+        <div class="exercise-card" data-name="push up" data-category="chest">
+          <div class="ex-img" style="background:linear-gradient(135deg,#dbeafe,#bfdbfe);">
+            🫁 <span class="ex-badge">Chest</span>
+          </div>
+          <div class="ex-body">
+            <h3>Push Up</h3>
+            <p>Classic upper-body exercise targeting chest, shoulders, and triceps.</p>
+            <div class="ex-meta">
+              <span class="ex-tag">3 sets</span>
+              <span class="ex-tag">× 15 reps</span>
+              <span class="ex-tag">No equipment</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="exercise-card" data-name="bench press" data-category="chest">
+          <div class="ex-img" style="background:linear-gradient(135deg,#dbeafe,#bfdbfe);">
+            🏋️ <span class="ex-badge">Chest</span>
+          </div>
+          <div class="ex-body">
+            <h3>Bench Press</h3>
+            <p>King of chest exercises. Builds mass and strength in the pectorals.</p>
+            <div class="ex-meta">
+              <span class="ex-tag">4 sets</span>
+              <span class="ex-tag">× 10 reps</span>
+              <span class="ex-tag">Barbell</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="exercise-card" data-name="chest fly dumbbell" data-category="chest">
+          <div class="ex-img" style="background:linear-gradient(135deg,#dbeafe,#bfdbfe);">
+            🦅 <span class="ex-badge">Chest</span>
+          </div>
+          <div class="ex-body">
+            <h3>Dumbbell Fly</h3>
+            <p>Isolation exercise that stretches and shapes the pectoral muscles.</p>
+            <div class="ex-meta">
+              <span class="ex-tag">3 sets</span>
+              <span class="ex-tag">× 12 reps</span>
+              <span class="ex-tag">Dumbbells</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- LEGS -->
+        <div class="exercise-card" data-name="squat" data-category="legs">
+          <div class="ex-img" style="background:linear-gradient(135deg,#d1fae5,#a7f3d0);">
+            🦵 <span class="ex-badge">Legs</span>
+          </div>
+          <div class="ex-body">
+            <h3>Squat</h3>
+            <p>King of all exercises. Builds quads, hamstrings, glutes, and core.</p>
+            <div class="ex-meta">
+              <span class="ex-tag">4 sets</span>
+              <span class="ex-tag">× 12 reps</span>
+              <span class="ex-tag">No equipment</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="exercise-card" data-name="lunges walking" data-category="legs">
+          <div class="ex-img" style="background:linear-gradient(135deg,#d1fae5,#a7f3d0);">
+            🚶 <span class="ex-badge">Legs</span>
+          </div>
+          <div class="ex-body">
+            <h3>Walking Lunges</h3>
+            <p>Targets quads, glutes, and hamstrings while improving balance.</p>
+            <div class="ex-meta">
+              <span class="ex-tag">3 sets</span>
+              <span class="ex-tag">× 20 steps</span>
+              <span class="ex-tag">No equipment</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="exercise-card" data-name="leg press" data-category="legs">
+          <div class="ex-img" style="background:linear-gradient(135deg,#d1fae5,#a7f3d0);">
+            💺 <span class="ex-badge">Legs</span>
+          </div>
+          <div class="ex-body">
+            <h3>Leg Press</h3>
+            <p>Machine exercise for building quads and glutes safely with heavy weight.</p>
+            <div class="ex-meta">
+              <span class="ex-tag">4 sets</span>
+              <span class="ex-tag">× 15 reps</span>
+              <span class="ex-tag">Machine</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ARMS -->
+        <div class="exercise-card" data-name="bicep curl dumbbell" data-category="arms">
+          <div class="ex-img" style="background:linear-gradient(135deg,#ede9fe,#ddd6fe);">
+            💪 <span class="ex-badge">Arms</span>
+          </div>
+          <div class="ex-body">
+            <h3>Bicep Curl</h3>
+            <p>Classic arm exercise targeting the biceps with dumbbells or a barbell.</p>
+            <div class="ex-meta">
+              <span class="ex-tag">3 sets</span>
+              <span class="ex-tag">× 12 reps</span>
+              <span class="ex-tag">Dumbbells</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="exercise-card" data-name="tricep dip" data-category="arms">
+          <div class="ex-img" style="background:linear-gradient(135deg,#ede9fe,#ddd6fe);">
+            🪑 <span class="ex-badge">Arms</span>
+          </div>
+          <div class="ex-body">
+            <h3>Tricep Dip</h3>
+            <p>Bodyweight exercise targeting triceps. Done on a bench or parallel bars.</p>
+            <div class="ex-meta">
+              <span class="ex-tag">3 sets</span>
+              <span class="ex-tag">× 15 reps</span>
+              <span class="ex-tag">Bodyweight</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="exercise-card" data-name="hammer curl" data-category="arms">
+          <div class="ex-img" style="background:linear-gradient(135deg,#ede9fe,#ddd6fe);">
+            🔨 <span class="ex-badge">Arms</span>
+          </div>
+          <div class="ex-body">
+            <h3>Hammer Curl</h3>
+            <p>Neutral-grip curl that targets biceps and brachialis for thicker arms.</p>
+            <div class="ex-meta">
+              <span class="ex-tag">3 sets</span>
+              <span class="ex-tag">× 12 reps</span>
+              <span class="ex-tag">Dumbbells</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARDIO -->
+        <div class="exercise-card" data-name="running jogging" data-category="cardio">
+          <div class="ex-img" style="background:linear-gradient(135deg,#fee2e2,#fecaca);">
+            🏃 <span class="ex-badge">Cardio</span>
+          </div>
+          <div class="ex-body">
+            <h3>Running / Jogging</h3>
+            <p>Most natural cardio. Burns calories and improves heart health.</p>
+            <div class="ex-meta">
+              <span class="ex-tag">20–40 min</span>
+              <span class="ex-tag">Outdoors</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="exercise-card" data-name="jumping jack" data-category="cardio">
+          <div class="ex-img" style="background:linear-gradient(135deg,#fee2e2,#fecaca);">
+            ⭐ <span class="ex-badge">Cardio</span>
+          </div>
+          <div class="ex-body">
+            <h3>Jumping Jacks</h3>
+            <p>Full-body cardio that raises heart rate quickly. Great for warm-ups.</p>
+            <div class="ex-meta">
+              <span class="ex-tag">3 sets</span>
+              <span class="ex-tag">× 30 reps</span>
+              <span class="ex-tag">No equipment</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="exercise-card" data-name="burpee" data-category="cardio">
+          <div class="ex-img" style="background:linear-gradient(135deg,#fee2e2,#fecaca);">
+            🔥 <span class="ex-badge">Cardio</span>
+          </div>
+          <div class="ex-body">
+            <h3>Burpees</h3>
+            <p>Squat + push-up + jump combination. One of the best fat-burning moves.</p>
+            <div class="ex-meta">
+              <span class="ex-tag">4 sets</span>
+              <span class="ex-tag">× 10 reps</span>
+              <span class="ex-tag">Full Body</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- YOGA -->
+        <div class="exercise-card" data-name="downward dog yoga" data-category="yoga">
+          <div class="ex-img" style="background:linear-gradient(135deg,#fef3c7,#fde68a);">
+            🧘 <span class="ex-badge">Yoga</span>
+          </div>
+          <div class="ex-body">
+            <h3>Downward Dog</h3>
+            <p>Fundamental yoga pose that stretches the entire back and improves flexibility.</p>
+            <div class="ex-meta">
+              <span class="ex-tag">5 breaths</span>
+              <span class="ex-tag">Flexibility</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="exercise-card" data-name="warrior pose yoga" data-category="yoga">
+          <div class="ex-img" style="background:linear-gradient(135deg,#fef3c7,#fde68a);">
+            🥋 <span class="ex-badge">Yoga</span>
+          </div>
+          <div class="ex-body">
+            <h3>Warrior Pose</h3>
+            <p>Builds leg and core strength while stretching hips. Great for balance.</p>
+            <div class="ex-meta">
+              <span class="ex-tag">30 sec/side</span>
+              <span class="ex-tag">Balance</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="exercise-card" data-name="sun salutation surya namaskar" data-category="yoga">
+          <div class="ex-img" style="background:linear-gradient(135deg,#fef3c7,#fde68a);">
+            ☀️ <span class="ex-badge">Yoga</span>
+          </div>
+          <div class="ex-body">
+            <h3>Surya Namaskar</h3>
+            <p>12-step yoga sequence that works every major muscle group. Complete workout.</p>
+            <div class="ex-meta">
+              <span class="ex-tag">12 rounds</span>
+              <span class="ex-tag">Full Body</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- BACK -->
+        <div class="exercise-card" data-name="pull up chin up" data-category="back">
+          <div class="ex-img" style="background:linear-gradient(135deg,#f0fdf4,#dcfce7);">
+            🏗️ <span class="ex-badge">Back</span>
+          </div>
+          <div class="ex-body">
+            <h3>Pull Up</h3>
+            <p>Best bodyweight back exercise. Builds lat width and pulling strength.</p>
+            <div class="ex-meta">
+              <span class="ex-tag">3 sets</span>
+              <span class="ex-tag">× 8 reps</span>
+              <span class="ex-tag">Pull-up bar</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="exercise-card" data-name="deadlift" data-category="back">
+          <div class="ex-img" style="background:linear-gradient(135deg,#f0fdf4,#dcfce7);">
+            🏋️ <span class="ex-badge">Back</span>
+          </div>
+          <div class="ex-body">
+            <h3>Deadlift</h3>
+            <p>Ultimate compound movement for back, glutes, and hamstrings. Use with care!</p>
+            <div class="ex-meta">
+              <span class="ex-tag">4 sets</span>
+              <span class="ex-tag">× 6 reps</span>
+              <span class="ex-tag">Barbell</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ABS -->
+        <div class="exercise-card" data-name="plank" data-category="abs">
+          <div class="ex-img" style="background:linear-gradient(135deg,#ecfdf5,#d1fae5);">
+            📐 <span class="ex-badge">Abs</span>
+          </div>
+          <div class="ex-body">
+            <h3>Plank</h3>
+            <p>Isometric hold that builds endurance in abs, back, and stabilizers.</p>
+            <div class="ex-meta">
+              <span class="ex-tag">3 sets</span>
+              <span class="ex-tag">60 seconds</span>
+              <span class="ex-tag">No equipment</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="exercise-card" data-name="crunches sit up" data-category="abs">
+          <div class="ex-img" style="background:linear-gradient(135deg,#ecfdf5,#d1fae5);">
+            🎯 <span class="ex-badge">Abs</span>
+          </div>
+          <div class="ex-body">
+            <h3>Crunches</h3>
+            <p>Classic abs exercise targeting the rectus abdominis. Focus on slow, controlled reps.</p>
+            <div class="ex-meta">
+              <span class="ex-tag">3 sets</span>
+              <span class="ex-tag">× 25 reps</span>
+              <span class="ex-tag">No equipment</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="exercise-card" data-name="mountain climber" data-category="abs">
+          <div class="ex-img" style="background:linear-gradient(135deg,#ecfdf5,#d1fae5);">
+            🧗 <span class="ex-badge">Abs</span>
+          </div>
+          <div class="ex-body">
+            <h3>Mountain Climbers</h3>
+            <p>Dynamic abs + cardio exercise. Builds core strength and burns calories fast.</p>
+            <div class="ex-meta">
+              <span class="ex-tag">3 sets</span>
+              <span class="ex-tag">40 seconds</span>
+              <span class="ex-tag">Full Body</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Shown by JavaScript when no cards match the search/filter -->
+      <div class="no-results" id="no-results">
+        <div style="font-size:3rem;">🔍</div>
+        <p style="font-size:1rem;font-weight:600;color:var(--text);margin-top:0.75rem;">No exercises found</p>
+        <p style="color:var(--text-muted);">Try a different search term or category.</p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Fit<span>Life</span></div>
+    <ul class="footer-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="bmi.html">BMI</a></li>
+      <li><a href="diet.html">Diet</a></li>
+      <li><a href="exercises.html">Exercises</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+    </ul>
+    <p>© 2025 FitLife. Built with HTML, CSS &amp; JavaScript.</p>
+  </footer>
+
+  <button id="back-top">↑</button>
+  <script src="js/script.js"></script>
+</body>
+</html>

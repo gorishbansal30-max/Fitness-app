@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diet Plans - FitLife</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="index.html" class="logo">Fit<span>Life</span></a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="bmi.html">BMI</a></li>
+      <li><a href="diet.html" class="active">Diet Plans</a></li>
+      <li><a href="exercises.html">Exercises</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+    </ul>
+    <div class="nav-right">
+      <button id="dark-btn">🌙</button>
+      <a href="login.html" class="btn-outline">Login</a>
+      <a href="signup.html" class="btn-green">Sign Up</a>
+    </div>
+    <button class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Page heading -->
+  <div class="page-header">
+    <div>
+      <h1>Diet <span>Plans</span></h1>
+      <p>Choose a nutrition plan that matches your fitness goal</p>
+    </div>
+  </div>
+
+
+  <!-- =====================================================
+       DIET PLANS PAGE
+       Filter buttons control which cards are visible.
+       JavaScript reads data-filter from the button and
+       data-category from each card to show/hide them.
+  ====================================================== -->
+  <section style="padding:3rem 2rem;background:var(--bg-alt);">
+    <div class="diet-section">
+
+      <div class="section-title">
+        <h2>Find Your <span>Perfect Diet</span></h2>
+        <p>Tap a filter to show plans that suit your lifestyle.</p>
+      </div>
+
+      <!--
+        FILTER BUTTONS
+        data-filter value must match a word in the card's data-category.
+        'all' always shows every card.
+      -->
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">🍽️ All Plans</button>
+        <button class="filter-btn" data-filter="veg">🥦 Vegetarian</button>
+        <button class="filter-btn" data-filter="nonveg">🍗 Non-Veg</button>
+        <button class="filter-btn" data-filter="protein">💪 High Protein</button>
+      </div>
+
+      <!--
+        DIET CARDS GRID
+        data-category lists which filter(s) this card belongs to.
+        Multiple values separated by spaces.
+      -->
+      <div class="diet-grid">
+
+        <!-- Card 1 -->
+        <div class="diet-card" data-category="veg nonveg">
+          <div class="diet-img" style="background:linear-gradient(135deg,#fef3c7,#fde68a);">
+            🥗
+            <span class="diet-tag tag-veg">Veg Friendly</span>
+          </div>
+          <div class="diet-body">
+            <h3>Weight Loss Diet</h3>
+            <div class="diet-kcal">🔥 1,200 – 1,500 kcal/day</div>
+            <p>A calorie-deficit plan designed to shed excess weight while keeping energy high.</p>
+            <h4>Sample Meals:</h4>
+            <div class="meal">Breakfast: Oatmeal with berries</div>
+            <div class="meal">Lunch: Grilled chicken salad</div>
+            <div class="meal">Snack: Apple + peanut butter</div>
+            <div class="meal">Dinner: Stir-fried veggies + tofu</div>
+            <div class="diet-tags">
+              <span class="tag-pill">Fat Burning</span>
+              <span class="tag-pill">Low Calorie</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="diet-card" data-category="nonveg protein">
+          <div class="diet-img" style="background:linear-gradient(135deg,#dbeafe,#bfdbfe);">
+            💪
+            <span class="diet-tag tag-protein">High Protein</span>
+          </div>
+          <div class="diet-body">
+            <h3>Muscle Gain Diet</h3>
+            <div class="diet-kcal">🔥 2,500 – 3,000 kcal/day</div>
+            <p>A calorie-surplus, protein-rich plan to fuel muscle growth and recovery.</p>
+            <h4>Sample Meals:</h4>
+            <div class="meal">Breakfast: Egg omelette + toast</div>
+            <div class="meal">Lunch: Grilled chicken + brown rice</div>
+            <div class="meal">Snack: Protein shake + banana</div>
+            <div class="meal">Dinner: Salmon + quinoa + broccoli</div>
+            <div class="diet-tags">
+              <span class="tag-pill">Muscle Building</span>
+              <span class="tag-pill">High Protein</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="diet-card" data-category="veg nonveg">
+          <div class="diet-img" style="background:linear-gradient(135deg,#d1fae5,#a7f3d0);">
+            🍱
+            <span class="diet-tag tag-veg">All Types</span>
+          </div>
+          <div class="diet-body">
+            <h3>Balanced Diet</h3>
+            <div class="diet-kcal">🔥 1,800 – 2,200 kcal/day</div>
+            <p>A perfectly balanced plan with all macronutrients in the right proportions.</p>
+            <h4>Sample Meals:</h4>
+            <div class="meal">Breakfast: Greek yogurt + granola</div>
+            <div class="meal">Lunch: Whole wheat wrap + hummus</div>
+            <div class="meal">Snack: Mixed nuts + raisins</div>
+            <div class="meal">Dinner: Dal, rice, sabzi + roti</div>
+            <div class="diet-tags">
+              <span class="tag-pill">Maintenance</span>
+              <span class="tag-pill">Sustainable</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="diet-card" data-category="veg protein">
+          <div class="diet-img" style="background:linear-gradient(135deg,#dcfce7,#bbf7d0);">
+            🥦
+            <span class="diet-tag tag-veg">100% Veg</span>
+          </div>
+          <div class="diet-body">
+            <h3>Vegetarian Diet</h3>
+            <div class="diet-kcal">🔥 1,600 – 2,000 kcal/day</div>
+            <p>Plant-based with legumes, lentils, dairy, and grains for complete nutrition.</p>
+            <h4>Sample Meals:</h4>
+            <div class="meal">Breakfast: Poha + peanuts + veggies</div>
+            <div class="meal">Lunch: Rajma chawal + curd</div>
+            <div class="meal">Snack: Paneer tikka / Sprouts</div>
+            <div class="meal">Dinner: Palak paneer + roti</div>
+            <div class="diet-tags">
+              <span class="tag-pill">Plant-Based</span>
+              <span class="tag-pill">Iron-Rich</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="diet-card" data-category="nonveg protein">
+          <div class="diet-img" style="background:linear-gradient(135deg,#fce7f3,#fbcfe8);">
+            🥑
+            <span class="diet-tag tag-nonveg">Non-Veg</span>
+          </div>
+          <div class="diet-body">
+            <h3>Keto Diet</h3>
+            <div class="diet-kcal">🔥 1,500 – 2,000 kcal/day</div>
+            <p>Very low-carb, high-fat — shifts the body into ketosis to burn fat for fuel.</p>
+            <h4>Sample Meals:</h4>
+            <div class="meal">Breakfast: Scrambled eggs + avocado</div>
+            <div class="meal">Lunch: Steak + spinach salad</div>
+            <div class="meal">Snack: Cheese + almonds</div>
+            <div class="meal">Dinner: Baked salmon + asparagus</div>
+            <div class="diet-tags">
+              <span class="tag-pill">Low Carb</span>
+              <span class="tag-pill">Fat Burning</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="diet-card" data-category="veg protein">
+          <div class="diet-img" style="background:linear-gradient(135deg,#ede9fe,#ddd6fe);">
+            🫘
+            <span class="diet-tag tag-protein">High Protein</span>
+          </div>
+          <div class="diet-body">
+            <h3>High Protein Vegetarian</h3>
+            <div class="diet-kcal">🔥 2,000 – 2,400 kcal/day</div>
+            <p>Protein-packed veg plan using paneer, tofu, legumes, and dairy.</p>
+            <h4>Sample Meals:</h4>
+            <div class="meal">Breakfast: Protein smoothie + eggs</div>
+            <div class="meal">Lunch: Soya curry + brown rice</div>
+            <div class="meal">Snack: Greek yogurt + seeds</div>
+            <div class="meal">Dinner: Tofu stir-fry + quinoa</div>
+            <div class="diet-tags">
+              <span class="tag-pill">Muscle Gain</span>
+              <span class="tag-pill">Vegetarian</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 7 -->
+        <div class="diet-card" data-category="veg">
+          <div class="diet-img" style="background:linear-gradient(135deg,#fff7ed,#fed7aa);">
+            🫓
+            <span class="diet-tag tag-veg">Indian</span>
+          </div>
+          <div class="diet-body">
+            <h3>Indian Traditional Diet</h3>
+            <div class="diet-kcal">🔥 1,800 – 2,200 kcal/day</div>
+            <p>Culturally rooted plan using turmeric, ghee, lentils, and whole grains.</p>
+            <h4>Sample Meals:</h4>
+            <div class="meal">Breakfast: Idli/Dosa + sambar</div>
+            <div class="meal">Lunch: Dal + sabzi + roti</div>
+            <div class="meal">Snack: Chaas + fruits</div>
+            <div class="meal">Dinner: Khichdi + ghee</div>
+            <div class="diet-tags">
+              <span class="tag-pill">Traditional</span>
+              <span class="tag-pill">Gut-Friendly</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 8 -->
+        <div class="diet-card" data-category="nonveg protein">
+          <div class="diet-img" style="background:linear-gradient(135deg,#fee2e2,#fecaca);">
+            🍗
+            <span class="diet-tag tag-nonveg">Non-Veg</span>
+          </div>
+          <div class="diet-body">
+            <h3>Non-Veg Weight Loss</h3>
+            <div class="diet-kcal">🔥 1,400 – 1,800 kcal/day</div>
+            <p>Lean protein from chicken, fish, and eggs for effective fat loss.</p>
+            <h4>Sample Meals:</h4>
+            <div class="meal">Breakfast: Boiled eggs + toast</div>
+            <div class="meal">Lunch: Grilled chicken + salad</div>
+            <div class="meal">Snack: Tuna on crackers</div>
+            <div class="meal">Dinner: Baked fish + steamed veggies</div>
+            <div class="diet-tags">
+              <span class="tag-pill">Lean Protein</span>
+              <span class="tag-pill">Weight Loss</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Fit<span>Life</span></div>
+    <ul class="footer-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="bmi.html">BMI</a></li>
+      <li><a href="diet.html">Diet</a></li>
+      <li><a href="exercises.html">Exercises</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+    </ul>
+    <p>© 2025 FitLife. Built with HTML, CSS &amp; JavaScript.</p>
+  </footer>
+
+  <button id="back-top">↑</button>
+  <script src="js/script.js"></script>
+</body>
+</html>

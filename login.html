@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - FitLife</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- =====================================================
+       NAVBAR (same on every page)
+  ====================================================== -->
+  <nav class="navbar">
+    <a href="index.html" class="logo">Fit<span>Life</span></a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="bmi.html">BMI</a></li>
+      <li><a href="diet.html">Diet Plans</a></li>
+      <li><a href="exercises.html">Exercises</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+    </ul>
+    <div class="nav-right">
+      <button id="dark-btn">🌙</button>
+    </div>
+    <button class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+
+  <!-- =====================================================
+       LOGIN PAGE
+       Full-page section with a glassmorphism card in the centre.
+       The form is validated by JavaScript before submitting.
+  ====================================================== -->
+  <section class="auth-page">
+    <div class="auth-card">
+
+      <!-- Logo at top of card -->
+      <div class="auth-logo">Fit<span>Life</span></div>
+
+      <!-- Heading and subtitle -->
+      <div class="auth-title">
+        <h2>Welcome Back! 👋</h2>
+        <p>Login to continue your fitness journey</p>
+      </div>
+
+      <!--
+        LOGIN FORM
+        novalidate = we handle validation ourselves in JavaScript,
+        instead of relying on the browser's built-in messages.
+      -->
+      <form id="login-form" novalidate>
+
+        <!-- Email field -->
+        <div class="form-group">
+          <label for="login-email">📧 Email Address</label>
+          <input
+            type="email"
+            id="login-email"
+            placeholder="your@email.com"
+            autocomplete="email"
+          />
+          <!-- JavaScript puts an error message here if email is invalid -->
+          <span class="error-msg" id="login-email-error"></span>
+        </div>
+
+        <!-- Password field with show/hide eye button -->
+        <div class="form-group">
+          <label for="login-password">🔒 Password</label>
+          <div class="pwd-wrapper">
+            <input
+              type="password"
+              id="login-password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+            />
+            <!-- Clicking this button toggles password visibility -->
+            <button type="button" id="login-pwd-toggle">👁️</button>
+          </div>
+          <span class="error-msg" id="login-pass-error"></span>
+        </div>
+
+        <!-- "Remember me" checkbox + "Forgot password?" link -->
+        <div class="form-extras">
+          <label>
+            <input type="checkbox" id="remember-me" />
+            Remember me
+          </label>
+          <a href="#">Forgot Password?</a>
+        </div>
+
+        <!-- Submit button -->
+        <button type="submit" class="btn-submit">Login to FitLife →</button>
+
+      </form>
+
+      <p class="auth-switch">
+        Don't have an account? <a href="signup.html">Sign Up Free</a>
+      </p>
+
+      <p style="text-align:center;margin-top:1rem;color:rgba(255,255,255,0.35);font-size:0.75rem;">
+        💡 Sign up first, then login with your credentials
+      </p>
+
+    </div>
+  </section>
+
+
+  <button id="back-top">↑</button>
+  <script src="js/script.js"></script>
+</body>
+</html>

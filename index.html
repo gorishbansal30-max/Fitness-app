@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitLife - Fitness App</title>
+
+  <!-- Link to our external CSS file -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+  <!-- =====================================================
+       NAVBAR
+       A fixed bar at the top with logo + page links.
+       On mobile, links are hidden until hamburger is clicked.
+  ====================================================== -->
+  <nav class="navbar">
+
+    <!-- Logo (clicking it takes you back to home) -->
+    <a href="index.html" class="logo">Fit<span>Life</span></a>
+
+    <!-- Page links - hidden on mobile, shown when hamburger is clicked -->
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="bmi.html">BMI</a></li>
+      <li><a href="diet.html">Diet Plans</a></li>
+      <li><a href="exercises.html">Exercises</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+    </ul>
+
+    <!-- Right side: dark mode button + login/signup buttons -->
+    <div class="nav-right">
+      <button id="dark-btn">🌙</button>
+      <a href="login.html" class="btn-outline">Login</a>
+      <a href="signup.html" class="btn-green">Sign Up</a>
+    </div>
+
+    <!-- Hamburger: 3 lines that toggle the mobile menu -->
+    <button class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+  </nav>
+
+
+  <!-- =====================================================
+       HERO SECTION
+       The big welcome banner at the top of the page.
+       Has a background image, a headline, and two buttons.
+  ====================================================== -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Your Fitness Journey <br /><span>Starts Here</span></h1>
+      <p>Track workouts, calculate BMI, follow diet plans — all in one place.</p>
+      <div class="hero-buttons">
+        <a href="signup.html" class="btn-green">Get Started Free</a>
+        <a href="exercises.html" class="btn-outline-white">Browse Exercises</a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =====================================================
+       FEATURES SECTION
+       Shows 4 cards — one for each main feature of the app.
+       Uses CSS Grid to lay them out side by side.
+  ====================================================== -->
+  <section class="features">
+
+    <div class="section-title">
+      <h2>Everything You Need to <span>Get Fit</span></h2>
+      <p>FitLife gives you all the tools to reach your fitness goals.</p>
+    </div>
+
+    <!-- CSS Grid: 4 cards in a row (or stacked on mobile) -->
+    <div class="features-grid">
+
+      <div class="feature-card">
+        <div class="icon">⚖️</div>
+        <h3>BMI Calculator</h3>
+        <p>Calculate your Body Mass Index and get personalized health tips.</p>
+        <a href="bmi.html">Try Now →</a>
+      </div>
+
+      <div class="feature-card">
+        <div class="icon">🥗</div>
+        <h3>Diet Plans</h3>
+        <p>Browse 8 expert diet plans for weight loss, muscle gain, and more.</p>
+        <a href="diet.html">View Plans →</a>
+      </div>
+
+      <div class="feature-card">
+        <div class="icon">💪</div>
+        <h3>Exercise Library</h3>
+        <p>20+ exercises with reps and sets. Search and filter by muscle group.</p>
+        <a href="exercises.html">Explore →</a>
+      </div>
+
+      <div class="feature-card">
+        <div class="icon">📊</div>
+        <h3>Dashboard</h3>
+        <p>Track daily water, steps, workout progress and get daily motivation.</p>
+        <a href="dashboard.html">Open →</a>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================================
+       HOW IT WORKS
+       3 numbered steps showing how to use the app.
+  ====================================================== -->
+  <section class="steps">
+
+    <div class="section-title">
+      <h2>How It <span>Works</span></h2>
+      <p>Get started in three easy steps.</p>
+    </div>
+
+    <div class="steps-grid">
+
+      <div class="step">
+        <div class="step-number">1</div>
+        <h3>Create Account</h3>
+        <p>Sign up free and set up your fitness profile in minutes.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">2</div>
+        <h3>Set Your Goal</h3>
+        <p>Pick a diet plan and exercise routine that matches your goal.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">3</div>
+        <h3>Track Progress</h3>
+        <p>Use the dashboard daily to monitor water, steps, and workouts.</p>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================================
+       TESTIMONIALS
+       What users say about FitLife.
+       3 cards side by side using CSS Grid.
+  ====================================================== -->
+  <section class="testimonials">
+
+    <div class="section-title">
+      <h2>What Our <span>Users Say</span></h2>
+    </div>
+
+    <div class="testimonials-grid">
+
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"FitLife helped me lose 8 kg in 3 months with the diet plans!"</p>
+        <div class="author">
+          <div class="avatar">R</div>
+          <div>
+            <strong>Rahul Sharma</strong>
+            <span>Lost 8 kg</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"The BMI calculator gave me a clear picture of my health status."</p>
+        <div class="author">
+          <div class="avatar">P</div>
+          <div>
+            <strong>Priya Verma</strong>
+            <span>Health Enthusiast</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"Amazing exercise library! I search and find my workout in seconds."</p>
+        <div class="author">
+          <div class="avatar">A</div>
+          <div>
+            <strong>Arjun Patel</strong>
+            <span>Gym Member</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================================
+       CALL TO ACTION
+       Final nudge for the user to sign up.
+  ====================================================== -->
+  <section class="cta">
+    <h2>Ready to Transform Your Life?</h2>
+    <p>Join FitLife today and start your fitness journey — completely free.</p>
+    <a href="signup.html" class="btn-green">Create Free Account</a>
+  </section>
+
+
+  <!-- =====================================================
+       FOOTER
+       Links at the bottom of the page.
+  ====================================================== -->
+  <footer>
+    <div class="footer-logo">Fit<span>Life</span></div>
+    <ul class="footer-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="bmi.html">BMI</a></li>
+      <li><a href="diet.html">Diet</a></li>
+      <li><a href="exercises.html">Exercises</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+    </ul>
+    <p>© 2025 FitLife. Built with HTML, CSS &amp; JavaScript.</p>
+  </footer>
+
+
+  <!-- Back to top button (appears after scrolling down) -->
+  <button id="back-top">↑</button>
+
+
+  <!-- Link to JS file — placed at the END so HTML loads first -->
+  <script src="js/script.js"></script>
+
+</body>
+</html>
